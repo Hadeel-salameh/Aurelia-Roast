@@ -1,0 +1,240 @@
+/* ==========================================================================
+   Hero centrepiece — studio cup, swirl, drifting beans
+   ========================================================================== */
+.scene {
+  position: relative;
+  width: 100%;
+  max-width: 630px;
+  margin-inline: auto;
+  aspect-ratio: 520 / 460;
+  isolation: isolate;
+}
+
+.scene__halo {
+  position: absolute;
+  inset: -14% -10% -6%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 42% 38%, rgba(255, 224, 182, 0.34), transparent 46%),
+    radial-gradient(circle at 62% 56%, rgba(198, 139, 89, 0.26), transparent 58%);
+  filter: blur(28px);
+  animation: haloBreathe 11s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes haloBreathe {
+  0%, 100% { opacity: 0.72; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+.scene__floor {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 2%;
+  height: 16%;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, 0.55), transparent 72%);
+  filter: blur(16px);
+  pointer-events: none;
+}
+
+.scene__rig {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 1700px;
+  perspective-origin: 50% 46%;
+  opacity: 0;
+  transform: translateY(38px) scale(0.93);
+  transition: opacity 1.5s var(--ease) 0.15s,
+    transform 1.7s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+}
+
+.scene.is-engaged .scene__rig {
+  opacity: 1;
+  transform: none;
+}
+
+.cup {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 36px 46px rgba(0, 0, 0, 0.55));
+  transform:
+    translate3d(calc(var(--px, 0) * -20px), calc(var(--py, 0) * -13px), 0)
+    rotateX(calc(var(--py, 0) * -4deg))
+    rotateY(calc(var(--px, 0) * 6deg))
+    rotateZ(calc(var(--px, 0) * 1.1deg))
+    scale(1.04);
+  transform-origin: 50% 62%;
+  transition: transform 0.15s linear;
+  will-change: transform;
+  animation: cupDrift 9.5s ease-in-out infinite;
+}
+
+@keyframes cupDrift {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+
+
+
+/* --------------------------------------------------------------- swirl ----- */
+.cup__swirl {
+  transform-origin: 258px 214px;
+  animation: swirlSpin 15s linear infinite;
+}
+
+@keyframes swirlSpin {
+  from { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.035); }
+  to { transform: rotate(360deg) scale(1); }
+}
+
+.cup__droplets > g {
+  transform-origin: 258px 230px;
+  animation: dropletOrbit 9s linear infinite;
+}
+
+.cup__droplets > g:nth-child(even) {
+  animation-direction: reverse;
+  animation-duration: 11s;
+}
+
+@keyframes dropletOrbit {
+  from { transform: rotate(0deg) translateY(0); }
+  50% { transform: rotate(180deg) translateY(-3px); }
+  to { transform: rotate(360deg) translateY(0); }
+}
+
+.cup__steam path {
+  animation: steamRise 6.5s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.cup__steam path:nth-child(2) {
+  animation-delay: -2.2s;
+  animation-duration: 7.5s;
+}
+
+.cup__steam path:nth-child(3) {
+  animation-delay: -4.1s;
+  animation-duration: 8.5s;
+}
+
+@keyframes steamRise {
+  0% { opacity: 0; transform: translateY(6px) scaleY(0.86); }
+  30% { opacity: 0.62; }
+  70% { opacity: 0.3; }
+  100% { opacity: 0; transform: translateY(-22px) scaleY(1.14); }
+}
+
+/* --------------------------------------------------------------- beans ----- */
+.scene__beans {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.scene__beans--back {
+  z-index: 0;
+  perspective: 900px;
+  transform: translate3d(calc(var(--px, 0) * -7px), calc(var(--py, 0) * -5px), 0);
+}
+
+.scene__beans--front {
+  z-index: 3;
+  perspective: 760px;
+  transform: translate3d(calc(var(--px, 0) * 12px), calc(var(--py, 0) * 9px), 0);
+}
+
+.scene__bean {
+  position: absolute;
+  top: 44%;
+  left: var(--x);
+  width: 68px;
+  height: 68px;
+  margin-left: -34px;
+  opacity: 0;
+  animation: beanDrift var(--dur, 20s) cubic-bezier(0.42, 0, 0.58, 1) var(--delay, 0s)
+    infinite;
+  will-change: transform, opacity, filter;
+}
+
+.scene__bean svg {
+  width: 100%;
+  height: 100%;
+  filter: blur(var(--blur, 0));
+}
+
+@keyframes beanDrift {
+  0% {
+    transform: translate3d(0, 34%, -260px) rotate(0deg) scale(calc(var(--scale, 0.6) * 0.5));
+    opacity: 0;
+    filter: blur(5px);
+  }
+  10% {
+    opacity: calc(var(--opacity, 0.8) * 0.7);
+  }
+  46% {
+    opacity: var(--opacity, 0.8);
+    filter: blur(calc(var(--blur, 0px) * 0.5));
+  }
+  78% {
+    opacity: calc(var(--opacity, 0.8) * 0.6);
+  }
+  100% {
+    transform: translate3d(var(--drift, 0px), -46%, 210px)
+      rotate(var(--spin, 540deg)) scale(calc(var(--scale, 0.6) * 1.4));
+    opacity: 0;
+    filter: blur(0px);
+  }
+}
+
+/* front beans get a soft warm rim so they read as lit objects */
+.scene__bean--front svg {
+  filter: blur(var(--blur, 0)) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+}
+
+@media (max-width: 620px) {
+  .scene {
+    max-width: 350px;
+  }
+}
+
+@media (max-width: 560px) {
+  .scene {
+    max-width: 300px;
+  }
+  .scene__bean {
+    width: 44px;
+    height: 44px;
+    margin-left: -22px;
+  }
+}
+
+@media (max-width: 620px) {
+  .scene__bean {
+    width: 54px;
+    height: 54px;
+    margin-left: -27px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene__bean,
+  .cup,
+  .cup__swirl,
+  .cup__droplets > g,
+  .cup__steam path,
+  .cup,
+  .scene__halo {
+    animation: none !important;
+  }
+  .scene__bean {
+    display: none;
+  }
+}

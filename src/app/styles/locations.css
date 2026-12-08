@@ -1,0 +1,503 @@
+/* ==========================================================================
+   Locations + table reservation
+   ========================================================================== */
+.locations {
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.locations__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+  gap: clamp(22px, 3vw, 46px);
+  align-items: start;
+}
+
+.houses {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.house {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 24px 24px 22px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(252, 249, 245, 0.8);
+  transition: all 0.5s var(--ease);
+  overflow: hidden;
+}
+
+.house::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--house-accent, var(--caramel));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.house:hover,
+.house.is-active {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(198, 139, 89, 0.36);
+  background: #fff;
+}
+
+.house.is-active::before,
+.house:hover::before {
+  transform: scaleY(1);
+}
+
+.house__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.house__name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--espresso);
+  line-height: 1.2;
+}
+
+.house__city {
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--caramel);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.house__pin {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(198, 139, 89, 0.13);
+  color: var(--caramel);
+}
+
+.house__pin svg {
+  width: 14px;
+  height: 14px;
+}
+
+.house__addr {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+
+.house__hours {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.house__hours div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11.5px;
+  color: rgba(35, 19, 10, 0.6);
+}
+
+.house__hours b {
+  font-weight: 600;
+  color: rgba(35, 19, 10, 0.82);
+}
+
+.house__blurb {
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(35, 19, 10, 0.48);
+  font-style: italic;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+}
+
+.house__zones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 12px;
+}
+
+.house__zones span {
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: rgba(237, 224, 206, 0.7);
+  color: var(--mocha);
+}
+
+.house__phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--caramel);
+}
+
+/* ---------------------------------------------------------- reservation --- */
+.booking {
+  position: relative;
+  border-radius: 24px;
+  padding: clamp(24px, 3vw, 38px);
+  background: linear-gradient(160deg, var(--espresso) 0%, #170c05 100%);
+  color: var(--cream-2);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  position: sticky;
+  top: 100px;
+}
+
+.booking::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  right: -180px;
+  top: -190px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217, 160, 102, 0.26), transparent 66%);
+  pointer-events: none;
+}
+
+.booking__head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.booking__head h3 {
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 300;
+  color: var(--cream-2);
+}
+
+.booking__head p {
+  font-size: 12.5px;
+  color: rgba(247, 241, 232, 0.56);
+  line-height: 1.65;
+  max-width: 42ch;
+}
+
+.booking__form {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.booking__form .span-2 {
+  grid-column: span 2;
+}
+
+.booking__zones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.booking__zone {
+  padding: 9px 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(247, 241, 232, 0.18);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  color: rgba(247, 241, 232, 0.72);
+  transition: all 0.35s var(--ease);
+}
+
+.booking__zone:hover {
+  border-color: rgba(217, 160, 102, 0.5);
+  color: var(--cream-2);
+}
+
+.booking__zone.is-active {
+  background: rgba(217, 160, 102, 0.18);
+  border-color: var(--gold);
+  color: var(--gold-soft);
+}
+
+.booking__times {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+  gap: 6px;
+  max-height: 132px;
+  overflow-y: auto;
+  padding-right: 3px;
+  scrollbar-width: thin;
+}
+
+.booking__time {
+  padding: 8px 4px;
+  border-radius: 7px;
+  border: 1px solid rgba(247, 241, 232, 0.16);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: rgba(247, 241, 232, 0.74);
+  transition: all 0.3s var(--ease);
+}
+
+.booking__time:hover:not(:disabled) {
+  border-color: rgba(217, 160, 102, 0.52);
+  color: var(--cream-2);
+}
+
+.booking__time.is-active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #24140a;
+  font-weight: 700;
+}
+
+.booking__time:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.booking__guests {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(247, 241, 232, 0.2);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.stepper button {
+  width: 34px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  color: var(--cream-2);
+  transition: background-color 0.3s var(--ease);
+}
+
+.stepper button:hover {
+  background: rgba(247, 241, 232, 0.1);
+}
+
+.stepper span {
+  min-width: 34px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.booking__submit {
+  width: 100%;
+  margin-top: 6px;
+  --btn-bg: linear-gradient(120deg, #d9a066, #c68b59);
+  --btn-fg: #fff;
+  --btn-bd: transparent;
+}
+
+.booking__fine {
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: rgba(247, 241, 232, 0.4);
+  text-align: center;
+  margin-top: 4px;
+}
+
+.booking__success {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 8px 0;
+  animation: rise 0.7s var(--ease-out) both;
+}
+
+.booking__success h4 {
+  font-size: 30px;
+  font-weight: 300;
+  color: var(--cream-2);
+}
+
+.booking__code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 30px;
+  letter-spacing: 0.16em;
+  padding: 14px 22px;
+  border-radius: 12px;
+  border: 1px dashed rgba(217, 160, 102, 0.55);
+  background: rgba(217, 160, 102, 0.1);
+  color: var(--gold-soft);
+  width: 100%;
+  text-align: center;
+}
+
+.booking__receipt {
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.booking__receipt div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(247, 241, 232, 0.1);
+}
+
+.booking__receipt span {
+  color: rgba(247, 241, 232, 0.5);
+  letter-spacing: 0.04em;
+}
+
+.booking__receipt b {
+  font-weight: 600;
+  color: var(--cream-2);
+  text-align: right;
+}
+
+@media (max-width: 980px) {
+  .locations__grid {
+    grid-template-columns: 1fr;
+  }
+  .booking {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .booking__form {
+    grid-template-columns: 1fr;
+  }
+  .booking__form .span-2 {
+    grid-column: span 1;
+  }
+}
+
+/* after a booking is confirmed the card is no longer a sticky form */
+.booking--done {
+  position: relative;
+  top: auto;
+  min-height: 0;
+}
+
+/* ==========================================================================
+   Booking form fields — legible text on a light field, in every state
+   (default, :focus, and browser autofill). The global `.field--dark` rule made
+   the text cream while `.field input:focus` painted the field white, which made
+   the value invisible the moment a guest started typing.
+   ========================================================================== */
+.booking input,
+.booking textarea,
+.booking select {
+  background: var(--cream-2);
+  color: #170c05;
+  border-color: rgba(23, 12, 5, 0.18);
+  caret-color: #170c05;
+}
+
+/* placeholders readable on the light field */
+.booking input::placeholder,
+.booking textarea::placeholder {
+  color: rgba(23, 12, 5, 0.5);
+  opacity: 1; /* Firefox dims placeholders by default */
+}
+
+/* focus: dark text stays on the light background, ring in brand gold */
+.booking input:focus,
+.booking textarea:focus,
+.booking select:focus {
+  background: var(--cream-2);
+  color: #170c05;
+  border-color: var(--caramel);
+  box-shadow: 0 0 0 3px rgba(198, 139, 89, 0.22);
+  outline: none;
+}
+
+/* native dropdown list follows the same palette */
+.booking select option {
+  background: var(--cream-2);
+  color: #170c05;
+}
+
+/* invalid keeps the light field so the message stays readable */
+.booking input[aria-invalid="true"],
+.booking textarea[aria-invalid="true"],
+.booking select[aria-invalid="true"] {
+  background: var(--cream-2);
+  color: #170c05;
+  border-color: #b4472f;
+}
+
+/* Chrome/Safari autofill paints its own background + text colour — override both */
+.booking input:-webkit-autofill,
+.booking input:-webkit-autofill:hover,
+.booking input:-webkit-autofill:focus,
+.booking input:-webkit-autofill:active,
+.booking textarea:-webkit-autofill,
+.booking select:-webkit-autofill {
+  -webkit-text-fill-color: #170c05;
+  -webkit-box-shadow: 0 0 0 1000px var(--cream-2) inset;
+  box-shadow: 0 0 0 1000px var(--cream-2) inset;
+  caret-color: #170c05;
+  transition: background-color 9999s ease-out 0s;
+}
+
+/* the confirmation card must never be held back by a reveal animation */
+.booking__success {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  animation: none;
+}
+
+/* keep the reservation card clear of the sticky navbar when scrolled to */
+#reserve {
+  scroll-margin-top: 96px;
+  scroll-margin-bottom: 28px;
+}
+
+@media (max-width: 980px) {
+  #reserve {
+    scroll-margin-top: 84px;
+    /* the mobile nav is only 64px tall */
+    scroll-margin-bottom: 16px;
+  }
+}
